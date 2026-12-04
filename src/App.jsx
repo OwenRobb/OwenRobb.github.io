@@ -1,121 +1,113 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+// import { useState } from 'react'
+// import heroImg from './assets/hero.png'
+// import reactLogo from './assets/react.svg'
+// import viteLogo from './assets/vite.svg'
 import './App.css'
 
+const projects = [
+  {
+    title: "Husker STEM VR 3.0",
+    role: "Development Manager • Unity & C#",
+    summary:
+      "Virtual reality experience built for UNL Senior Design to showcase STEM pathways and feature an interactive Kiewit Hall environment.",
+    bullets: [
+      "Coordinated a five-person team in Zenhub, assigned tasks, and communicated progress with project stakeholders.",
+      "Implemented gameplay features and optimized 3D assets and Kiewit Hall geometry for smoother VR performance.",
+    ],
+    tags: ["Unity", "C#", "VR", "3D Optimization", "Zenhub"],
+    note: "Source code private (university / sponsor-owned)",
+  },
+  {
+    title: "Ripple Effects",
+    role: "Developer • Unity, C# & Accessibility",
+    summary:
+      "Educational game created with UNL's Biological Systems Engineering team to teach sustainable water management concepts.",
+    bullets: [
+      "Built gameplay systems, fixed bugs in C#, and supported play-testing sessions to iterate on user feedback.",
+      "Added accessibility features including screen reader support and keyboard navigation.",
+    ],
+    tags: ["Unity", "C#", "Game Dev", "Accessibility"],
+    note: "Source code private (university-owned)",
+  },
+];
+
+const skillGroups = [
+  { label: "Languages", items: "C#, C, Java, JavaScript, SQL, HTML" },
+  { label: "Frameworks & Web", items: "React, Angular, Node.js" },
+  { label: "Tools & Platforms", items: "Unity, Visual Studio, Git/GitHub, MySQL, Linux, Zenhub" },
+];
+
 function App() {
-  const [count, setCount] = useState(0)
+  // const [count, setCount] = useState(0)
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+<div className="site">
+      <header className="hero">
+        <p className="location">Omaha, NE • Computer Science, B.S.</p>
+        <h1>Owen Robb</h1>
+        <p className="bio">
+          Software developer focused on C#, Unity/VR, databases, and web
+          applications, with team leadership experience across Agile and
+          cross-disciplinary projects.
+        </p>
+        <nav className="links" aria-label="Primary links">
+          <a className="btn primary" href="/Owen_Robb_Resume.pdf" download>
+            Resume (PDF)
+          </a>
+          <a
+            className="btn"
+            href="https://github.com/OwenRobb"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub
+          </a>
+          <a className="btn" href="mailto:owenrobb333@gmail.com">
+            Email
+          </a>
+        </nav>
+      </header>
 
-      <div className="ticks"></div>
+      <main className="content">
+        <section aria-labelledby="projects-heading">
+          <h2 id="projects-heading">Projects</h2>
+          <div className="project-grid">
+            {projects.map((project) => (
+              <article className="card" key={project.title}>
+                <h3>{project.title}</h3>
+                <p className="role">{project.role}</p>
+                <p className="summary">{project.summary}</p>
+                <ul className="bullet-list">
+                  {project.bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
+                <div className="tag-row">
+                  {project.tags.map((tag) => (
+                    <span className="tag" key={tag}>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <p className="note">{project.note}</p>
+              </article>
+            ))}
+          </div>
+        </section>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <section aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Skills</h2>
+          <div className="skills-list">
+            {skillGroups.map((group) => (
+              <div className="skill-row" key={group.label}>
+                <span className="skill-label">{group.label}</span>
+                <span className="skill-items">{group.items}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
+    </div>
   )
 }
 
