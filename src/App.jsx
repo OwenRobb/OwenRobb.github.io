@@ -9,25 +9,36 @@ const projects = [
     title: "Husker STEM VR 3.0",
     role: "Development Manager • Unity & C#",
     summary:
-      "Virtual reality experience built for UNL Senior Design to showcase STEM pathways and feature an interactive Kiewit Hall environment.",
+      "Virtual reality experience built to showcase STEM pathways. Features an interactive Kiewit Hall environment.",
     bullets: [
-      "Coordinated a five-person team in Zenhub, assigned tasks, and communicated progress with project stakeholders.",
-      "Implemented gameplay features and optimized 3D assets and Kiewit Hall geometry for smoother VR performance.",
+      'Managed a 5-person Agile team using Zenhub, tracking sprints and delivering sponsor updates.',
+      'Upgraded the C# and Unity codebase to a newer engine version well ahead of a 4-month estimate.',
+      'Implemented gameplay mechanics and refined the 3D Kiewit Hall model from architectural assets.',
     ],
-    tags: ["Unity", "C#", "VR", "3D Optimization", "Zenhub"],
-    note: "Source code private (university / sponsor-owned)",
+    tags: ["Unity", "C#", "VR", "3D Optimization", "Management"],
+    // note: "Source code private (university / sponsor-owned)",
+    images: [
+      { src: '/projects/HuskerSTEMVR1.png', alt: 'Husker STEM VR 3.0 screenshot 1' },
+      { src: '/projects/HuskerSTEMVR2.png', alt: 'Husker STEM VR 3.0 screenshot 2' },
+      { src: '/projects/HuskerSTEMVR3.png', alt: 'Husker STEM VR 3.0 screenshot 3' },
+    ],
+    video: {
+      src: '/projects/HuskerSTEMVR4.mp4',
+      poster: '/projects/HuskerSTEMVR1.png',
+    },
   },
   {
     title: "Ripple Effects",
-    role: "Developer • Unity, C# & Accessibility",
+    role: "Developer • Unity & C#",
     summary:
-      "Educational game created with UNL's Biological Systems Engineering team to teach sustainable water management concepts.",
+      "Educational game created to teach sustainable water management concepts.",
     bullets: [
-      "Built gameplay systems, fixed bugs in C#, and supported play-testing sessions to iterate on user feedback.",
-      "Added accessibility features including screen reader support and keyboard navigation.",
+      'Developed C# and Unity gameplay systems and resolved legacy bugs across across the application.',
+      'Added screen reader support and keyboard navigation to improve accessibility.',
+      'Modernized the existing codebase and collaborated on feature releases within a team workflow.',
     ],
-    tags: ["Unity", "C#", "Game Dev", "Accessibility"],
-    note: "Source code private (university-owned)",
+    tags: ["Unity", "C#", "Game Dev", "Accessibility", "UI/UX"],
+    // note: "Source code private (university-owned)",
   },
 ];
 
@@ -141,7 +152,27 @@ function App() {
                     </span>
                   ))}
                 </div>
-                <p className="note">{project.note}</p>
+                {/* <p className="note">{project.note}</p> */}
+
+                {project.images?.length > 0 && (
+                  <div className="project-media-grid">
+                    {project.images.map((img) => (
+                      <img key={img.src} src={img.src} alt={img.alt} />
+                    ))}
+                  </div>
+                )}
+
+                {project.video && (
+                  <video
+                    className="project-video"
+                    controls
+                    preload="metadata"
+                    poster={project.video.poster}
+                  >
+                    <source src={project.video.src} type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                )}         
               </article>
             ))}
           </div>
