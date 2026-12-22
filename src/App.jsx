@@ -1,4 +1,4 @@
-// import { useState } from 'react'
+import { useEffect, useState } from 'react'
 // import heroImg from './assets/hero.png'
 // import reactLogo from './assets/react.svg'
 // import viteLogo from './assets/vite.svg'
@@ -8,6 +8,8 @@ const projects = [
   {
     title: "Husker STEM VR 3.0",
     role: "Development Manager • Unity & C#",
+    website: 'https://cse.unl.edu/~jfalkinburg/huskerstemvr/',
+    websiteLabel: 'Visit Project Site',
     summary:
       "Virtual reality experience built to showcase STEM pathways. Features an interactive Kiewit Hall environment.",
     bullets: [
@@ -18,9 +20,9 @@ const projects = [
     tags: ["Unity", "C#", "VR", "3D Optimization", "Management"],
     // note: "Source code private (university / sponsor-owned)",
     images: [
-      { src: '/projects/HuskerSTEMVR1.png', alt: 'Husker STEM VR 3.0 screenshot 1' },
-      { src: '/projects/HuskerSTEMVR2.png', alt: 'Husker STEM VR 3.0 screenshot 2' },
-      { src: '/projects/HuskerSTEMVR3.png', alt: 'Husker STEM VR 3.0 screenshot 3' },
+      { src: '/projects/HuskerSTEMVR1.png', alt: 'Looking up in Kiewit Hall' },
+      { src: '/projects/HuskerSTEMVR2.png', alt: 'View of the top floor' },
+      { src: '/projects/HuskerSTEMVR3.png', alt: 'An interactive robotic arm' },
     ],
     video: {
       src: '/projects/HuskerSTEMVR4.mp4',
@@ -30,19 +32,43 @@ const projects = [
   {
     title: "Ripple Effects",
     role: "Developer • Unity & C#",
+    website: 'https://www.rippleeffectsgame.com/',
+    websiteLabel: 'Visit Project Site',
     summary:
-      "Educational game created to teach sustainable water management concepts.",
+      "Educational game teaching sustainable water management concepts. Features conservation and resource planning minigames.",
     bullets: [
-      'Developed C# and Unity gameplay systems and resolved legacy bugs across across the application.',
+      'Developed C# and Unity gameplay systems and resolved legacy bugs across the application.',
       'Added screen reader support and keyboard navigation to improve accessibility.',
       'Modernized the existing codebase and collaborated on feature releases within a team workflow.',
     ],
     tags: ["Unity", "C#", "Game Dev", "Accessibility", "UI/UX"],
     // note: "Source code private (university-owned)",
+    images: [
+      { src: '/projects/RippleEffects1.png', alt: 'Ripple Effects title screen' },
+      { src: '/projects/RippleEffects2.png', alt: 'A minigame about watering crops' },
+      { src: '/projects/RippleEffects3.png', alt: 'Exploring the town' },
+    ],
+    video: {
+      src: '/projects/RippleEffects4.mp4',
+      poster: '/projects/RippleEffects1.png',
+    },
   },
 ];
 
 function App() {
+  const [activeImage, setActiveImage] = useState(null);
+
+  useEffect(() => {
+    if (!activeImage) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveImage(null);
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeImage]);
+
   return (
     <div className="site">
       <nav className="navbar" aria-label="Section navigation">
@@ -72,7 +98,12 @@ function App() {
           >
             LinkedIn
           </a>
-          <a className="btn" href="mailto:owenrobb333@gmail.com">
+          <a
+            className="btn"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=owenrobb333@gmail.com&su=Portfolio%20Inquiry"
+            target="_blank"
+            rel="noreferrer"
+          >
             Email
           </a>
         </div>
@@ -139,6 +170,16 @@ function App() {
               <article className="card" key={project.title}>
                 <h3>{project.title}</h3>
                 <p className="role">{project.role}</p>
+                {project.website && (
+                  <a
+                    className="project-link"
+                    href={project.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {project.websiteLabel ?? 'Visit Website'} ↗
+                  </a>
+                )}
                 <p className="summary">{project.summary}</p>
                 <ul className="bullet-list">
                   {project.bullets.map((bullet) => (
@@ -157,7 +198,15 @@ function App() {
                 {project.images?.length > 0 && (
                   <div className="project-media-grid">
                     {project.images.map((img) => (
-                      <img key={img.src} src={img.src} alt={img.alt} />
+                      <button
+                        key={img.src}
+                        type="button"
+                        className="image-trigger"
+                        onClick={() => setActiveImage(img)}
+                        aria-label={`View larger: ${img.alt}`}
+                      >
+                        <img src={img.src} alt={img.alt} />
+                      </button>
                     ))}
                   </div>
                 )}
@@ -240,7 +289,12 @@ function App() {
             or just to connect.
           </p>
           <div className="links">
-            <a className="btn primary" href="mailto:owenrobb333@gmail.com">
+            <a
+              className="btn primary"
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=owenrobb333@gmail.com&su=Portfolio%20Inquiry"
+              target="_blank"
+              rel="noreferrer"
+            >
               owenrobb333@gmail.com
             </a>
             <a
@@ -254,6 +308,29 @@ function App() {
           </div>
         </section>
       </main>
+
+      {activeImage && (
+        <div
+          className="lightbox-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeImage.alt}
+          onClick={() => setActiveImage(null)}
+        >
+          <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="lightbox-close"
+              onClick={() => setActiveImage(null)}
+              aria-label="Close screenshot preview"
+            >
+              ✕
+            </button>
+            <img src={activeImage.src} alt={activeImage.alt} />
+            <p className="lightbox-caption">{activeImage.alt}</p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
